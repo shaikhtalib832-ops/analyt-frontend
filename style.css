@@ -1,0 +1,186 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(to right, #020617, #0a0f2c);
+  color: white;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.logo img {
+  width: 30px;
+}
+
+.btn {
+  background: linear-gradient(45deg, #ff4ecd, #7c5cff);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 span {
+  background: linear-gradient(45deg, #ff4ecd, #7c5cff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.input-group {
+  margin-top: 20px;
+}
+
+.input-group input {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  width: 250px;
+}
+
+.input-group button {
+  padding: 12px;
+  margin-left: 10px;
+  background: linear-gradient(45deg, #ff4ecd, #7c5cff);
+  border: none;
+  border-radius: 6px;
+  color: white;
+}
+
+/* DASHBOARD */
+.dashboard {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.chart {
+  background: linear-gradient(45deg, #ff4ecd, #7c5cff);
+  border-radius: 12px;
+  padding: 40px;
+  margin: 20px auto;
+  max-width: 600px;
+}
+
+.chart polyline {
+  fill: none;
+  stroke: white;
+  stroke-width: 3;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw 2s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #020617;
+  padding: 20px;
+  border-radius: 10px;
+  width: 150px;
+}
+
+.green {
+  color: #22c55e;
+}
+
+/* FEATURES */
+.features {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.feature-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  background: #020617;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* FOUNDER */
+.founder {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.founder-card {
+  background: #020617;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.socials a {
+  margin: 10px;
+  color: #ff4ecd;
+  text-decoration: none;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: black;
+  padding: 10px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+.toast.success {
+  border-left: 4px solid green;
+}
+
+.toast.error {
+  border-left: 4px solid red;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .input-group input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .input-group button {
+    width: 100%;
+    margin-left: 0;
+  }
+}
