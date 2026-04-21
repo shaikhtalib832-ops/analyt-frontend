@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Analyt</title>
+  <title>Analyt – AI Data Insights</title>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
-<!-- NAVBAR -->
 <header class="nav">
   <div class="logo">
     <img src="logo.png" />
@@ -17,15 +16,14 @@
   <button class="btn" onclick="scrollToEmail()">Join Waitlist</button>
 </header>
 
-<!-- HERO -->
 <section class="hero">
   <h1>
-    Turn Raw Data Into <br />
-    <span>Instant Insights</span>
+    Stop Guessing Your Data <br />
+    <span>Start Seeing Insights Instantly</span>
   </h1>
 
   <p>
-    AI-powered analytics platform that transforms your data into decisions in seconds.
+    Upload raw data → get dashboards, trends, and decisions in seconds.
   </p>
 
   <div class="input-group">
@@ -34,14 +32,19 @@
   </div>
 </section>
 
-<!-- DASHBOARD -->
 <section class="dashboard">
   <h3>Analyt Dashboard</h3>
 
   <div class="chart">
+    <div class="chart-header">Revenue Growth</div>
+
     <svg viewBox="0 0 300 100">
       <polyline points="0,80 50,60 100,70 150,40 200,50 250,20 300,30" />
     </svg>
+
+    <div class="chart-labels">
+      <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
+    </div>
   </div>
 
   <div class="stats">
@@ -60,10 +63,8 @@
   </div>
 </section>
 
-<!-- FEATURES -->
 <section class="features">
   <h2>Why Analyt?</h2>
-
   <div class="feature-grid">
     <div class="feature">⚡ Instant Insights</div>
     <div class="feature">📊 Smart Charts</div>
@@ -71,15 +72,22 @@
   </div>
 </section>
 
-<!-- FOUNDER -->
+<section class="trust">
+  <h2>Built for Real Data Problems</h2>
+  <div class="trust-grid">
+    <div><h3>⚡ Fast</h3><p>Process data instantly</p></div>
+    <div><h3>🧠 Smart</h3><p>AI-powered insights</p></div>
+    <div><h3>🔒 Secure</h3><p>Your data stays private</p></div>
+  </div>
+</section>
+
 <section class="founder">
   <h2>Founder</h2>
-
   <div class="founder-card">
     <h3>Abu Talib Shaikh</h3>
     <p>
-      Developer building Analyt to simplify data analysis for everyone.
-      Focused on creating fast, intuitive and powerful analytics tools.
+      Building Analyt to simplify data analysis. Focused on speed, clarity,
+      and real-world usability.
     </p>
 
     <div class="socials">
@@ -89,10 +97,8 @@
   </div>
 </section>
 
-<!-- TOAST -->
 <div id="toast" class="toast"></div>
 
-<!-- JS -->
 <script>
 function scrollToEmail() {
   document.getElementById("email").scrollIntoView({ behavior: "smooth" });
@@ -109,9 +115,7 @@ async function subscribe() {
   try {
     const res = await fetch("https://analyt-backend.onrender.com/subscribe", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type": "application/json"},
       body: JSON.stringify({ email })
     });
 
@@ -132,9 +136,7 @@ function showToast(msg, type) {
   t.innerText = msg;
   t.className = "toast show " + type;
 
-  setTimeout(() => {
-    t.className = "toast";
-  }, 3000);
+  setTimeout(() => t.className = "toast", 3000);
 }
 </script>
 
